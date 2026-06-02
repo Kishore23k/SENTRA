@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: sentra_postgres
+    environment:
+      POSTGRES_USER: sentra_admin
+      POSTGRES_PASSWORD: sentra_secure_2024
+      POSTGRES_DB: sentra_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sentra_network
+
+  mongo:
+    image: mongo:7.0
+    container_name: sentra_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - sentra_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: sentra_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - sentra_network
+
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+
+networks:
+  sentra_network:
+    driver: bridge
