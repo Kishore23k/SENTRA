@@ -241,3 +241,4 @@ See `DEPLOYMENT.md` for production deployment guide.
 ---
 
 **Built with ❤️ for employee wellbeing**
+# SENTRA
